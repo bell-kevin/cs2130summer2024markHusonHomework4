@@ -197,6 +197,16 @@ false.
  
 Turn-in:  Please turn only your program code file (with a .pl extension).
 
+-----------------------------------------------------------------------------
+
+From CoPilot:
+
+You can test this 2-bit adder circuit with different inputs like this:
+
+?- two_bit_adder(0, 1, 1, 1, S1, S0, C).
+
+This will simulate the addition of the 2-bit binary numbers 01 (decimal 1) and 11 (decimal 3). The variables S1, S0, and C will hold the sum and carry-out of the operation, respectively.
+
 == We're Using GitHub Under Protest ==
 
 This project is currently hosted on GitHub.  This is not ideal; GitHub is a
