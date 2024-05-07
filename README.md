@@ -18,7 +18,10 @@ Requirement:   Given the following circuit diagram, implement a Prolog program t
     Implement the circuit as a RULE, using the facts for each gate type and variables to represent the input and output  values of each gate.
 
 For more on how to build a circuit see: Representing a Circuit with Prolog .
+
 Circuit Diagram:
+
+![p](https://github.com/bell-kevin/cs2130summer2024markHusonHomework4/blob/main/4.PNG)
 
 Digital circuit with inputs a0, a1, b0, and b1, producing output s0, s1, and cout. This is a logic diagram for a 2-bit adder circuit. NOTE: the zero-bit is the least significant (i.e., the ones digit) while the one-bit is 2 raised to the power of 2 (i.e., the twos digit).
 
