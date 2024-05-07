@@ -8,13 +8,16 @@ Attempt
 In Progress
 NEXT UP: Submit Assignment
 Unlimited Attempts Allowed
+
 Why are we doing this?  This demonstrates the ability to use Prolog to simulate circuitry.  Given a large enough library of prebuilt circuits, you could simulate some very complex logic systems.  This particular example implements an adder circuit.  For simplicity, you will build this as a single 2-bit circuit.  An alternative would be to build a 1-bit adder (which you may have done in CS 2810)  and then combine multiple 1-bit adders to make a 32-bit or 64-bit adder circuit. 
 Description:  In our readings so far, we have learned that the foundation of electronic circuits is Boolean Algebra, which just happens to be equivalent to Propositional Logic (actually, Predicate Logic because we use variables). 
 
 Purpose: to use logic programming to simulate the operation of a circuit composed of logic gates.
+
 Requirement:   Given the following circuit diagram, implement a Prolog program to simulate the circuit.  Specific requirements:
 
     Implement each type of gate as a set of FACTS expressing the truth table.
+    
     Implement the circuit as a RULE, using the facts for each gate type and variables to represent the input and output  values of each gate.
 
 For more on how to build a circuit see: Representing a Circuit with Prolog .
