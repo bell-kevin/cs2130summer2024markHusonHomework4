@@ -5,45 +5,47 @@
 % File: cs2130kevinBellHomework4.pl
 % Program - Boolean Algebra: Prolog for logic gates. Simulates a 2-bit binary full adder circuit
 
+% Define the logic gates
+
 % Facts for AND gate
-and(0, 0, 0).
-and(0, 1, 0).
-and(1, 0, 0).
-and(1, 1, 1).
+and_gate(0, 0, 0).
+and_gate(0, 1, 0).
+and_gate(1, 0, 0).
+and_gate(1, 1, 1).
 
 % Facts for OR gate
-or(0, 0, 0).
-or(0, 1, 1).
-or(1, 0, 1).
-or(1, 1, 1).
+or_gate(0, 0, 0).
+or_gate(0, 1, 1).
+or_gate(1, 0, 1).
+or_gate(1, 1, 1).
 
-% Facts for XOR gate
-xor(0 ,0 ,0).
-xor(0 ,1 ,1).
-xor(1 ,0 ,1).
-xor(1 ,1 ,0).
+% Facts for NOT gate
+not_gate(0, 1).
+not_gate(1, 0).
 
-% Rule to simulate the given circuit diagram
-circuit(A1,A0,B1,B0,S1,S0,Carryout) :-
-    xor(A0, B0, S0),  % XOR gate for S0
-    and(A0, B0, Carry0),  % AND gate for Carry0
-    xor(A1, B1, S1WithoutCarry),  % XOR gate for S1 without considering Carry0
-    and(A1, B1, Carry1),  % AND gate for Carry1
-    xor(S1WithoutCarry, Carry0, S1),  % XOR gate for final S1 considering Carry0
-    or(Carry0, Carry1, Carryout),  % OR gate for final Carryout
-    writeln('').  % Add a new line space after the output
 
-% Optional code for printing mathematical/algebraic expression as shown in sample output above.
-pmath(A1,A0,B1,B0,S1,S0,Carryout) :-
-    write(A1), write(A0),
-    write(" + "),
-    write(B1), write(B0),
-    write(" = "),
-    write(S1), write(S0),
-    write(" with a carry of "), writeln(Carryout),
-    writeln('').  % Add a new line space after the output
+% Define the print rule
+pmath(A,B,C,D,E,F,G) :- writeln(' '), write(A), write(B), write(" + "), write(C),
+                        write(D), write(" = "), write(E), write(F),
+                        write(" with a carry of "), writeln(G), writeln(' ').
 
-% Rule to compute and print the results
-compute_and_print(A1,A0,B1,B0,S1,S0,Carryout) :-
-    circuit(A1,A0,B1,B0,S1,S0,Carryout),
-    pmath(A1,A0,B1,B0,S1,S0,Carryout).
+% Define the half adder rule
+half_adder(A, B, Sum, Carry) :-
+    not_gate(B, NotB),
+    and_gate(A, NotB, Term1),
+    not_gate(A, NotA),
+    and_gate(NotA, B, Term2),
+    or_gate(Term1, Term2, Sum),
+    and_gate(A, B, Carry).
+
+% Define the full adder rule
+full_adder(A, B, Cin, Sum, Carryout) :-
+    half_adder(A, B, S, C1),
+    half_adder(Cin, S, Sum, C2),
+    or_gate(C1, C2, Carryout).
+
+% Define the 2-bit adder rule
+circuit(A1, A0, B1, B0, S1, S0, Carryout) :-
+    full_adder(A0, B0, 0, S0, C1),
+    full_adder(A1, B1, C1, S1, Carryout),
+    pmath(A1, A0, B1, B0, S1, S0, Carryout).
