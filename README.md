@@ -21,11 +21,15 @@ Description:  In our readings so far, we have learned that the foundation of ele
 
 Purpose: to use logic programming to simulate the operation of a circuit composed of logic gates.
 
-Requirement:   Given the following circuit diagram, implement a Prolog program to simulate the circuit.  Specific requirements:
+Requirement:   
 
-    Implement each type of gate as a set of FACTS expressing the truth table.
+Given the following circuit diagram, implement a Prolog program to simulate the circuit.  
+
+Specific requirements:
+
+Implement each type of gate as a set of FACTS expressing the truth table.
     
-    Implement the circuit as a RULE, using the facts for each gate type and variables to represent the input and output  values of each gate.
+Implement the circuit as a RULE, using the facts for each gate type and variables to represent the input and output  values of each gate.
 
 For more on how to build a circuit see: Representing a Circuit with Prolog .
 
